@@ -9,8 +9,7 @@
 <meta name="description" content="Unidad de computación física y Arduino para 3.º de ESO (Computación y Robótica). De la electrónica básica al sistema automatizado propio y una primera experiencia de Internet de las Cosas con micro:bit.">
 <script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
 <script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
-<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script>
-<script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
 </head>
 <body class="exe-export exe-web-site">
 <script>document.body.className+=" js"</script>
@@ -110,6 +109,18 @@
   <figure><img src="../content/resources/ldr_tc.png" alt="Fotorresistencia LDR en TinkerCAD"></figure>
 </div>
 
+<div class="bloque bloque-nota">
+  <p class="bloque-titulo">Si la lectura no cambia o hace cosas raras</p>
+  <ul>
+    <li>Si la LDR no cambia al taparla, puede estar <strong>floja</strong>: desconecta el USB, muévela un poco con cuidado
+    y vuelve a probar.</li>
+    <li>La placa tiene <strong>un solo «lector»</strong> para todas las entradas analógicas. Si lees dos seguidas (por
+    ejemplo, A1 y justo después A2), la segunda puede salir «contagiada» de la primera: el termómetro marca un valor que
+    sigue a la luz. El truco es <strong>leer esa entrada dos veces</strong> y quedarte con la segunda lectura, o poner un
+    <strong>Esperar</strong> de 10 milisegundos antes de la lectura buena.</li>
+  </ul>
+</div>
+
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Abre el capó (TinkerCAD) · El potenciómetro por dentro</p>
   <p>Monta en TinkerCAD, en un circuito llamado <strong>S7 gemelo</strong>, un potenciómetro (terminal central a <strong>A0</strong>, extremos a 5V y GND) y un
@@ -161,7 +172,8 @@
   <p>El <strong>LM35 (A2)</strong> da un valor que crece con la temperatura. Haz que el RGB se ponga
   <strong>azul</strong> con frío, <strong>verde</strong> templado y <strong>rojo</strong> con calor
   (mira los valores con el monitor serie y elige dos umbrales; calienta el sensor apretándolo con los
-  dedos). Acabas de inventar el indicador de una nevera inteligente.</p>
+  dedos). Acabas de inventar el indicador de una nevera inteligente. Si en el mismo programa lees también la LDR, usa el
+  truco de la lectura doble que tienes más arriba.</p>
 </div>
 </div>
 </div>
