@@ -87,14 +87,16 @@
 </div>
 
 <div class="bloque bloque-resuelto">
-  <p class="bloque-titulo">Práctica guiada · Lámpara regulable (y un espía: la consola serie)</p>
+  <p class="bloque-titulo">Práctica guiada · Lámpara regulable (y un espía: el monitor serie)</p>
   <ol>
     <li>En el <strong>Bucle</strong>: lee la entrada <strong>A0</strong> (potenciómetro), pásala por
     <strong>mapear</strong> (de 0–1023 a 0–255) y escribe el resultado como PWM en el <strong>pin 9</strong>
     (canal rojo del RGB). El patrón de bloques es este:
     <figure><img src="../content/resources/s7_lampara.png" alt="Bloques: valor_entrada toma Leer analógica Pin A0; intensidad_led toma mapear de 0-1023 a 0-255; Escribir analógica (PWM) Pin 9 con intensidad_led"><figcaption>En el shield: entrada A0, salida pin 9.</figcaption></figure></li>
-    <li>Añade un bloque de <strong>Comunicaciones → Puerto serie → imprimir</strong> con el valor leído, y una
-    espera pequeña (100 ms). Sube el programa.</li>
+    <li>En <strong>Inicializar</strong>, pon el bloque <strong>Comunicaciones → Puerto serie → Iniciar
+    Baudios</strong> y cambia el número a <strong>9600</strong> (viene en 2400). En el Bucle, añade el bloque
+    <strong>Enviar</strong> de la misma categoría con el valor leído, y una espera pequeña (100 ms). Sube el
+    programa.</li>
     <li>Gira la rueda del shield: el rojo del RGB sube y baja de brillo. Y si abres el
     <strong>monitor serie</strong> de Arduino IDE (icono de la lupa), verás desfilar el número real que está
     leyendo la placa (0–1023). Ese «espía» te va a servir en la tarea.</li>
@@ -122,7 +124,7 @@
 </div>
 
 <div class="bloque bloque-resuelto">
-  <p class="bloque-titulo">Abre el capó (TinkerCAD) · El potenciómetro por dentro</p>
+  <p class="bloque-titulo">Abre el capó (TinkerCAD, opcional) · El potenciómetro por dentro</p>
   <p>Monta en TinkerCAD, en un circuito llamado <strong>S7 gemelo</strong>, un potenciómetro (terminal central a <strong>A0</strong>, extremos a 5V y GND) y un
   LED con resistencia en un pin PWM. En la imagen el LED está en el pin 3; si lo dejas así, cambia el 9 por
   el 3 en tu bloque PWM — es lo único que cambia:</p>

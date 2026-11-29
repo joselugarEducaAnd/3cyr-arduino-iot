@@ -108,12 +108,12 @@
   <p>Sube el programa: el RGB del shield rota rojo → verde → azul.</p>
   <p><strong>Parte 2 — Brillo gradual (fade).</strong> Deja solo el canal rojo y hazlo subir de 0 a 255
   poco a poco con un bucle. Este es el patrón de bloques (en el shield, usa el pin 9):</p>
-  <figure><img src="../content/resources/abp1.1.png" alt="Bloques que suben el valor PWM por escalones de 0 a 255 con esperas"><figcaption>Versión por escalones. Pista: con el bloque «contar con i desde 0 hasta 255» queda mucho más corto usando i como valor PWM.</figcaption></figure>
+  <figure><img src="../content/resources/abp1.1.png" alt="Bloques que suben el valor PWM por escalones de 0 a 255 con esperas"><figcaption>Así sería por escalones. Con el bloque «contar con i desde 0 hasta 255 de 1» (categoría Control) queda mucho más corto: pon i como valor PWM y una espera pequeña dentro.</figcaption></figure>
   <p><strong>Resultado esperado:</strong> el rojo se enciende gradualmente, como un amanecer.</p>
 </div>
 
 <div class="bloque bloque-resuelto">
-  <p class="bloque-titulo">Abre el capó · El RGB por dentro (TinkerCAD)</p>
+  <p class="bloque-titulo">Abre el capó (opcional) · El RGB por dentro (TinkerCAD)</p>
   <p>Monta en TinkerCAD, en un circuito llamado <strong>S5 gemelo</strong>, un LED RGB en la protoboard: el cátodo común a GND y cada color, con su
   resistencia de 220 Ω, a su pin del shield (rojo→9, verde→11, azul→10). Te quedará parecido a esto:</p>
   <figure><img src="../content/resources/s5_gemelo_rgb.png" alt="Montaje en TinkerCAD del LED RGB: pata roja con 220 Ω al pin ~9, pata verde con 220 Ω al pin ~11, pata azul con 220 Ω al pin ~10 y cátodo común a GND"></figure>
@@ -123,9 +123,14 @@
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea B1 · Respiración de color</p>
-  <p>Programa el canal que quieras del RGB para que suba de brillo de 0 a 255 y vuelva a bajar a 0,
-  en bucle (efecto «respiración»). Pista: dos bucles <em>contar con</em>, uno subiendo y otro bajando,
-  con una espera pequeña (10 ms) dentro. Hazlo en un proyecto llamado <strong>B1 respiración</strong>, graba el resultado como <strong>b1_respiracion.mp4</strong> y añádelo a la tarea <strong>«Tareas de Arduino (S2–S7)»</strong>.</p>
+  <p>Programa el color que quieras del RGB para que suba de apagado a máximo y vuelva a apagarse, en
+  bucle (efecto «respiración»), y que <strong>cada subida dure unos 4 segundos</strong>. Tú decides cuántos
+  bucles usas y <strong>calculas la espera de cada paso</strong> para que salgan esos 4 segundos: escribe la
+  cuenta en un comentario de bloque (clic derecho sobre el bloque → <em>Añadir comentario</em>), que se vea en la captura.
+  Para bajar con <em>contar con</em>, cuenta de 255 a 0 con paso 1: el bloque ya sabe bajar (con paso −1 el
+  código no compila). Hazlo en un proyecto llamado <strong>B1 respiración</strong> y añade a la tarea
+  <strong>«Tareas de Arduino (S2–S7)»</strong> la captura de bloques como <strong>b1_bloques.png</strong> y
+  el vídeo (con el papelito) como <strong>b1_respiracion.mp4</strong>.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -140,8 +145,9 @@
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea B2 · Semáforo de verdad</p>
   <p>Convierte el RGB en un semáforo: <strong>rojo</strong> (3 s) → <strong>verde</strong> (3 s) →
-  <strong>ámbar</strong> (1 s), en bucle. El ámbar no existe como color del LED: tendrás que
-  <strong>mezclarlo</strong> (rojo a tope + verde a medias, prueba valores). Hazlo en un proyecto llamado <strong>B2 semáforo RGB</strong> y añade a la tarea <strong>«Tareas de Arduino (S2–S7)»</strong> la captura de bloques como <strong>b2_bloques.png</strong> y el vídeo del shield (papelito de iniciales y curso) como <strong>b2_semaforo_rgb.mp4</strong> — recuerda: sin «Entregar» aún.</p>
+  <strong>ámbar que parpadea 3 veces</strong> (el ritmo del parpadeo lo eliges tú) → y vuelta al rojo, en bucle. El ámbar no existe como color
+  del LED: tendrás que <strong>mezclarlo</strong>. Búscalo antes en el simulador «Pruébalo tú: mezcla colores» de esta página; los
+  tres valores que elijas se verán en tus bloques. Hazlo en un proyecto llamado <strong>B2 semáforo RGB</strong> y añade a la tarea <strong>«Tareas de Arduino (S2–S7)»</strong> la captura de bloques como <strong>b2_bloques.png</strong> y el vídeo del shield (papelito de iniciales y curso) como <strong>b2_semaforo_rgb.mp4</strong> — recuerda: sin «Entregar» aún.</p>
 </div>
 
 <div class="bloque bloque-dua">

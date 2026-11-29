@@ -63,7 +63,7 @@
   <strong>ciclo de vida del software</strong> que visteis en la S1: analizar → diseñar → desarrollar →
   probar → poner en marcha.</p>
   <p>Tenéis <strong>dos sesiones</strong>: en esta diseñáis, programáis, simuláis y montáis; en la
-  siguiente depuráis, escribís la versión en texto, completáis la ficha IoT y hacéis la demo.</p>
+  siguiente depuráis, escribís la versión en texto (opcional), completáis la ficha IoT y hacéis la demo.</p>
 </div>
 
 <div class="bloque bloque-formula">
@@ -76,7 +76,7 @@
     <li>Al menos <strong>una salida</strong> del shield: LED azul/rojo (13/12), LED RGB (9-11-10) o
     zumbador (5).</li>
     <li><strong>Montaje real en el shield</strong> y <strong>gemelo en TinkerCAD</strong> (circuito llamado <strong>S10 gemelo</strong>): monta en la protoboard virtual el circuito equivalente (es el «plano» de tu sistema y demuestra que sabes qué hay
-    por dentro).</li>
+    por dentro). Si no hicisteis los gemelos opcionales, os sirven de modelo las imágenes de montaje de la S4 y la S5.</li>
   </ul>
 </div>
 
@@ -86,19 +86,25 @@
     <tr><th>Sistema</th><th>Entrada → Salida</th></tr>
     <tr><td>Farola inteligente con aviso</td><td>LDR (A1) → LED + pitido al anochecer</td></tr>
     <tr><td>Alarma con desactivación</td><td>LDR o pulsador → zumbador + LED rojo; SW2 la apaga</td></tr>
-    <tr><td>Lámpara de colores regulable</td><td>Potenciómetro (A0) → color o brillo del RGB</td></tr>
+    <tr><td>Lámpara por tramos</td><td>Potenciómetro (A0) → un color distinto del RGB en cada tramo del giro</td></tr>
     <tr><td>Semáforo con botón de peatón</td><td>SW1 (2) → secuencia de colores del RGB</td></tr>
-    <tr><td>Termómetro de ambiente</td><td>LM35 (A2) → color del RGB según la temperatura</td></tr>
+    <tr><td>Aviso de calor</td><td>LM35 (A2) → por encima del umbral que elijáis, LED rojo parpadeando; por debajo, LED azul fijo</td></tr>
     <tr><td>Timbre musical accesible</td><td>SW2 (3) → melodía RTTTL + luz a la vez</td></tr>
   </table>
   <p>…o cualquier otra que se os ocurra (¡consultádmela antes!).</p>
+  <p><strong>Ojo:</strong> no vale repetir sin más una práctica o una tarea que ya hayáis hecho (la lámpara de
+  la S7, la farola de la Tarea D…), ni sus ampliaciones opcionales, que cuentan como ya hechas. Si partís de una, añadidle algo nuevo: otra entrada, otra salida o una
+  decisión más en el programa. En la ficha IoT contaréis qué tiene de nuevo.</p>
+  <p>Si usáis un <strong>servo</strong> o el <strong>receptor de infrarrojos</strong>, el RGB solo funciona bien
+  a 0 o a 255 (sin mezclar colores).</p>
 </div>
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea de hoy · Del papel al shield</p>
   <ol>
     <li><strong>Analizad y diseñad:</strong> elegid la idea y escribid en una frase qué hará vuestro
-    sistema. Dibujad en papel el esquema <em>entrada → programa → salida</em> con los pines que vais a usar.</li>
+    sistema y qué tiene de nuevo. Dibujad en papel el esquema <em>entrada → programa → salida</em> con los
+    pines que vais a usar (por ejemplo: <em>LDR (A1) → si hay poca luz… → LED azul (13) y zumbador (5)</em>).</li>
     <li><strong>Programad</strong> en STEAMakersBlocks el proyecto <strong>S10 sistema</strong>, con su
     bucle y su condicional.</li>
     <li><strong>Montad el gemelo</strong> en TinkerCAD (circuito <strong>S10 gemelo</strong>) y simuladlo.</li>

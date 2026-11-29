@@ -72,10 +72,16 @@ dato (por ejemplo, la temperatura o un número) y otra lo <strong>recibe</strong
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · Emisor y receptor</p>
-  <p><strong>Placa A (emisora):</strong> al iniciar, fija el grupo de radio (por ejemplo, el 1). En un
-  bucle, envía el valor de su sensor de temperatura cada segundo.</p>
-  <p><strong>Placa B (receptora):</strong> mismo grupo de radio. Cuando recibe un número, lo muestra en
-  la pantalla de LEDs. ¡Ya tienes dos «cosas» comunicándose!</p>
+  <p>Trabajáis en pareja: uno programa la placa A y otro la B, cada uno en su ordenador, en
+  <strong>makecode.microbit.org</strong> (abrid «Nuevo proyecto»).</p>
+  <p><strong>Placa A (emisora):</strong> en «al iniciar», el bloque <em>radio establecer grupo</em> con el
+  <strong>número de vuestra pareja</strong> (os lo doy en clase). En «para siempre», <em>radio enviar
+  número</em> con la <em>temperatura</em> (categoría Entrada) y una <em>pausa</em> de 1000 ms.</p>
+  <p><strong>Placa B (receptora):</strong> el mismo grupo de radio en «al iniciar». Dentro de
+  <em>al recibir radio receivedNumber</em>, pon <em>mostrar número</em> y arrastra dentro <em>receivedNumber</em>.</p>
+  <p><strong>Pasar el programa a la placa:</strong> conecta la micro:bit por USB, pulsa los tres puntos junto
+  a «Descargar» → <em>Conectar dispositivo</em>, emparéjala y pulsa <strong>Descargar</strong>. (Si no conecta, pulsa <strong>Descargar</strong> y arrastra el archivo <em>.hex</em> a la unidad <strong>MICROBIT</strong>.) ¡Ya tienes dos
+  «cosas» comunicándose! Si dos parejas usan el mismo grupo, os llegarán los datos de la otra.</p>
 </div>
 
 <h2>2. De la radio a la nube: la pasarela</h2>
@@ -102,9 +108,12 @@ o lo sube a un servicio en internet. Este es el camino de los datos:</p>
 <figcaption>Los sensores envían por radio → la pasarela reenvía por USB → el ordenador lo sube a la nube.</figcaption>
 </figure>
 
-<p>En clase haremos la parte real hasta el ordenador: con MakeCode, la placa pasarela puede
-<strong>escribir por el puerto serie</strong> los datos que recibe y verlos en el
-<strong>visor de datos</strong> (Data Viewer). Ese es el primer eslabón de la telemetría a la nube.</p>
+<p>En clase haremos la parte real hasta el ordenador: la placa B pasa a ser la <strong>pasarela</strong>.
+Dentro de <em>al recibir radio receivedNumber</em>, añade el bloque <em>serie escribir valor "temp" =
+receivedNumber</em> (categoría Serie) y vuelve a descargar. Con la placa conectada por USB, pulsa
+<strong>Mostrar consola Dispositivo</strong> (debajo del simulador): verás llegar los números en el
+<strong>visor de datos</strong>. Ese es el primer eslabón de la telemetría a la nube. Si en tu ordenador el
+visor no aparece, te lo enseño proyectado desde el mío.</p>
 
 <h2>3. Protocolos de comunicación IoT</h2>
 <p>Los dispositivos IoT hablan usando distintos <strong>protocolos</strong> (idiomas de comunicación).
@@ -129,11 +138,17 @@ Cada uno tiene sus ventajas:</p>
   <p class="bloque-titulo">Tarea S9 · Responde en el documento</p>
   <p>Tras la práctica con las micro:bit, abre <strong>tu documento de respuestas</strong> (el mismo que empezaste en la S1, dentro de la tarea «Mis respuestas (S1 y S9)» de Classroom) y responde:</p>
   <ol>
-    <li>Explica con tus palabras qué hace la <strong>placa pasarela</strong> en la cadena hacia la nube.</li>
-    <li>¿Qué protocolo elegirías para una <strong>pulsera de actividad</strong> y por qué: BLE o WiFi?</li>
-    <li>Di una diferencia entre <strong>Zigbee</strong> y <strong>WiFi</strong>.</li>
+    <li>Quieres ver desde casa, en una página web, la <strong>temperatura del huerto</strong> del instituto.
+    Escribe la <strong>cadena completa de aparatos</strong>, desde el sensor hasta la web: ¿cuál haría de
+    <strong>pasarela</strong> y qué tendría que hacer el ordenador?</li>
+    <li>Un <strong>sensor de humedad</strong> en un huerto a 200 m de casa, con una pila que debe durar un
+    año: ¿BLE, Zigbee o WiFi? Justifícalo con dos características de la tabla de protocolos.</li>
+    <li>Un <strong>timbre</strong> que avisa al móvil cuando alguien llama a la puerta: ¿Zigbee o WiFi? ¿Por qué?</li>
   </ol>
   <p>Ahora sí: con las dos partes completas (S1 y S9), pulsa <strong>«Entregar»</strong> en la tarea de Classroom. No hace falta adjuntar nada: el documento ya está dentro.</p>
+  <p><strong>Aviso:</strong> en la <strong>S12</strong> harás el «Cuestionario de computación física e IoT»
+  (30 preguntas de la S1, la S7 y esta S9, sin apuntes). Cada acierto suma 1, cada fallo resta 1/3 y lo que
+  dejes en blanco no resta. Repásalo con esas tres páginas.</p>
 </div>
 </div>
 </div>

@@ -91,7 +91,7 @@
 
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">Abre el capó · El truco de la resistencia pull-up</p>
-  <p>¿Por qué el pulsador «da» un 1 cuando no lo tocas y un 0 al pulsarlo? Dentro del shield, cada pulsador está
+  <p>¿Por qué el pulsador da <em>On</em> (HIGH) cuando no lo tocas y <em>Off</em> (LOW) al pulsarlo? Dentro del shield, cada pulsador está
   montado con una <strong>resistencia pull-up</strong> de 10 kΩ que une el pin con los 5 V. Mientras no pulsas, la
   resistencia «tira» del pin hacia arriba, hacia los 5 V, y la lectura es HIGH. Al pulsar, el botón une el pin
   directamente con GND (0 V) y la lectura baja a LOW. Sin la resistencia, el pin quedaría «al aire», leyendo valores
@@ -100,7 +100,7 @@
 </div>
 
 <div class="bloque bloque-resuelto">
-  <p class="bloque-titulo">Abre el capó (TinkerCAD) · Móntalo tú</p>
+  <p class="bloque-titulo">Abre el capó (TinkerCAD, opcional) · Móntalo tú</p>
   <p>En TinkerCAD, crea el circuito <strong>S6 gemelo</strong> y monta un pulsador en la protoboard como en el esquema de arriba: un lado del pulsador va al <strong>pin 2</strong>
   y, a través de una resistencia de <strong>10 kΩ</strong>, a <strong>5V</strong>; el otro lado va a <strong>GND</strong>.
   Añade un LED con su resistencia de 220 Ω en el <strong>pin 13</strong>. Recuerda que las 4 patillas del pulsador van unidas dos a dos:</p>
@@ -112,8 +112,9 @@
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea C · Dos botones al mando</p>
   <p><strong>Mínimo:</strong> programa que <strong>SW1 encienda</strong> el LED rojo (pin 12) y
-  <strong>SW2 lo apague</strong>. El LED debe quedarse como esté hasta que se pulse el otro botón
-  (pista: dos bloques «si» seguidos dentro del Bucle, uno por pulsador; y recuerda que <strong>pulsado = Off</strong>).</p>
+  <strong>SW2 lo apague</strong>. El LED debe quedarse como esté hasta que se pulse el otro botón.
+  Antes de programar, piensa: ¿qué tiene que pasar cuando no se pulsa ningún botón? ¿Cuántas
+  comprobaciones necesitas? (Recuerda que <strong>pulsado = Off</strong>.)</p>
   <p><strong>Extensión:</strong> conviértelo en un <strong>interruptor con memoria</strong>: un único botón
   (SW1) que con una pulsación enciende y con la siguiente apaga. Necesitarás una variable de tipo
   <strong>Boolean</strong> que recuerde el estado… y un truco: espera a que se suelte el botón antes de
