@@ -112,13 +112,24 @@ o lo sube a un servicio en internet. Este es el camino de los datos:</p>
 <p>En clase haremos la parte real hasta el ordenador: la placa B pasa a ser la <strong>pasarela</strong>.
 Dentro de <em>al recibir radio receivedNumber</em>, añade el bloque <em>serie escribir valor "temp" =
 receivedNumber</em> (categoría Serie) y vuelve a descargar. Con la placa conectada por USB, pulsa
-<strong>Mostrar consola Dispositivo</strong> (debajo del simulador): verás llegar los números en el
-<strong>visor de datos</strong>. Ese es el primer eslabón de la telemetría a la nube. Si en tu ordenador el
+<strong>Mostrar datos Dispositivo</strong> (debajo del simulador): verás llegar los números en el
+<strong>visor de datos</strong>. Ese es el primer eslabón de la <strong>telemetría</strong> (enviar medidas a distancia, sin ir a leerlas al sitio) hacia la nube. Si en tu ordenador el
 visor no aparece, te lo enseño proyectado desde el mío.</p>
 
 <h2>3. Protocolos de comunicación IoT</h2>
-<p>Los dispositivos IoT hablan usando distintos <strong>protocolos</strong> (idiomas de comunicación).
-Cada uno tiene sus ventajas:</p>
+<p>Los dispositivos IoT hablan usando distintos <strong>protocolos</strong>. Un protocolo es el conjunto de
+reglas que siguen dos aparatos para entenderse, como un idioma común: tus auriculares inalámbricos y tu móvil
+usan Bluetooth; las dos micro:bit de la práctica, su radio. Para elegir uno se miran tres cosas:</p>
+<ul>
+  <li><strong>Alcance:</strong> hasta qué distancia llega el mensaje.</li>
+  <li><strong>Consumo:</strong> cuánta energía gasta. Un sensor con pila tiene que gastar muy poco para durar meses.</li>
+  <li><strong>Datos:</strong> cuánta información tiene que mover. Un número de temperatura es muy poco; un vídeo, muchísimo.</li>
+</ul>
+<p>Algunos protocolos forman una <strong>red en malla</strong>: cada aparato, además de enviar sus mensajes,
+reenvía los de los demás. Si la bombilla del fondo del jardín no llega hasta la centralita de casa, le pasa el
+mensaje a la del porche, que sí llega: así la red llega más lejos que cada aparato por separado.</p>
+<p>La tabla compara los cuatro protocolos más usados: sus características básicas y en qué aparatos los
+encontrarás. La necesitarás en la tarea y en la ficha IoT de tu sistema:</p>
 <table class="tabla-datos">
   <thead><tr><th>Protocolo</th><th>Características básicas</th><th>Se usa en…</th></tr></thead>
   <tbody>

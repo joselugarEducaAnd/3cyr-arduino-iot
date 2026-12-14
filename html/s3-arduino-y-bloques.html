@@ -107,8 +107,9 @@
   2 KB de memoria SRAM (para los datos). Parece poco, ¡pero sobra para nuestros proyectos!</p>
   <figure><img src="../content/resources/Arduino_UNO_MicroControlador.png" alt="Placa Arduino UNO con el microcontrolador ATmega328P señalado"></figure>
   <p>La placa tiene <strong>pines</strong> (patillas) para conectar sensores y actuadores: unos son
-  <strong>digitales</strong> (valen 0 o 1; los marcados con <code>~</code> también dan salidas PWM) y otros son entradas
-  <strong>analógicas</strong> (leen un rango de valores, de A0 a A5).</p>
+  <strong>digitales</strong> (solo tienen dos estados, encendido o apagado, que también se escriben 1 y 0; los
+  marcados con <code>~</code> pueden además graduar la salida, lo que se llama PWM y verás con el LED RGB) y otros
+  son entradas <strong>analógicas</strong> (leen un rango de valores; son los pines A0 a A5).</p>
   <figure><img src="../content/resources/arduino_uno_digitales.png" alt="Pines digitales de la placa Arduino UNO señalados"></figure>
 </div>
 
@@ -119,7 +120,9 @@
   componentes. Es como una protoboard con el circuito hecho por dentro de fábrica.</p>
   <figure><img src="../content/resources/shield_mapa.png" alt="Mapa del shield HY-M302 con cada componente numerado y su pin: LED azul 13, LED rojo 12, LED RGB 9, 11 y 10, zumbador 5, pulsadores SW1 2 y SW2 3, potenciómetro A0, sensor de luz A1, LM35 A2, DHT11 4, receptor de infrarrojos 6 y puertos libres 7, 8 y A3"></figure>
   <p>Este es su <strong>mapa</strong>. No hace falta memorizarlo (está también en la chuleta), pero fíjate:
-  cada componente tiene su pin FIJO, y ese número es el que pondrás en tus bloques toda la unidad.</p>
+  cada componente tiene su pin FIJO, y ese número es el que pondrás en tus bloques toda la unidad.
+  La tabla dice, para cada componente, si es de entrada o de salida (columna «Tipo», que irás entendiendo
+  sesión a sesión) y en qué pin está.</p>
   <table class="tabla-datos">
     <tr><th>Componente del shield</th><th>Tipo</th><th>Pin</th></tr>
     <tr><td>LED azul / LED rojo</td><td>Salida digital</td><td>13 / 12</td></tr>
@@ -141,6 +144,11 @@
   un entorno de bloques (como Scratch) para Arduino. Encajas bloques, no escribes código,
   así que no puedes cometer errores de escritura. Cada programa tiene dos partes fijas:</p>
   <figure><img src="../content/resources/s3_inicializar_bucle.png" alt="Proyecto nuevo de tipo UNO en STEAMakersBlocks con los bloques Inicializar y Bucle vacíos"></figure>
+  <p>Lo que pongas en <strong>Inicializar</strong> se hace una sola vez, al encender la placa; después el
+  programa entra en el <strong>Bucle</strong> y lo repite sin parar mientras tenga corriente. Piensa en un
+  semáforo: al encenderlo se prepara una vez y luego cambia de color una y otra vez, todo el día. En el
+  parpadeo de la práctica de abajo, todo va en el Bucle (encender, esperar, apagar, esperar… y vuelta a
+  empezar) e Inicializar se queda vacío. La tabla lo resume:</p>
   <table class="tabla-datos">
     <tr><th>Bloque</th><th>Cuándo se ejecuta</th></tr>
     <tr><td>Inicializar</td><td>Una sola vez, al arrancar la placa (preparar pines y variables).</td></tr>
@@ -153,12 +161,12 @@
   <ol>
     <li>Entra en STEAMakersBlocks con tu usuario de clase y crea un <strong>proyecto nuevo</strong> de tipo <strong>UNO</strong> llamado exactamente <strong>S3 parpadeo</strong>.</li>
     <li>En el bloque <strong>Bucle</strong>, encaja esta secuencia: <em>escribir digital pin 13 On →
-    esperar 1000 ms → escribir digital pin 13 Off → esperar 1000 ms</em>. Debe quedarte así:
+    esperar 1000 ms → escribir digital pin 13 Off → esperar 1000 ms</em> («Escribir digital» está en la categoría «Entrada/Salida» y «Esperar», en «Tiempo»). Debe quedarte así:
     <figure><img src="../content/resources/ab1.3.png" alt="Bloques del parpadeo: encender pin 13, esperar, apagar, esperar, dentro del Bucle"><figcaption>El pin 13 es el LED azul del shield.</figcaption></figure></li>
     <li>Pulsa la flechita junto al botón «Bloques» y elige <strong>«Ver código»</strong>: aparece el programa
     traducido al lenguaje de Arduino. Cópialo con el botón <strong>Copiar</strong>.
     <figure><img src="../content/resources/s3_ver_codigo.png" alt="Menú de la flechita junto a «Bloques» desplegado en STEAMakersBlocks, con la opción «Ver código» señalada"></figure></li>
-    <li>Abre <strong>Arduino IDE</strong> en el ordenador del aula, borra el contenido del sketch de ejemplo
+    <li>Abre <strong>Arduino IDE</strong> en el ordenador del aula, borra el contenido del sketch de ejemplo (así llama Arduino a cada programa)
     y <strong>pega</strong> tu código.
     <figure><img src="../content/resources/ArdIDE-IES.png" alt="Ventana principal de Arduino IDE"></figure></li>
     <li>Conecta la placa (con el shield puesto) al USB y comprueba abajo a la derecha que aparece

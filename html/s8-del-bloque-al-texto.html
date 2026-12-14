@@ -81,7 +81,13 @@ que ya conoces:</p>
     <tr><td>Bucle</td><td><code>void loop()</code></td><td>Se repite para siempre.</td></tr>
   </tbody>
 </table>
-<p>Y unas cuantas <strong>órdenes básicas</strong>:</p>
+<p>En bloques no tenías que preparar los pines: STEAMakersBlocks lo escribía solo dentro de
+<code>setup()</code> (lo viste en «Ver código»). En texto lo haces tú: en <code>setup()</code> se avisa una vez de
+qué pines vas a usar como salida con <code>pinMode(pin, OUTPUT)</code>; a esto se le llama <strong>declarar</strong>
+el pin como salida. Después, en <code>loop()</code>, <code>digitalWrite</code> pone ese pin en <code>HIGH</code>
+(encendido, el On de los bloques) o en <code>LOW</code> (apagado, el Off), y <code>delay</code> espera los milisegundos
+que le digas. El sketch de la práctica de abajo usa las tres. La tabla recoge estas <strong>órdenes básicas</strong> y
+otras que ya conoces en bloques, con lo que hace cada una:</p>
 <table class="tabla-datos">
   <thead><tr><th>Orden</th><th>Significado</th></tr></thead>
   <tbody>
@@ -93,11 +99,15 @@ que ya conoces:</p>
     <tr><td><code>analogRead(A0);</code></td><td>Leer el valor (0–1023) del pin A0.</td></tr>
   </tbody>
 </table>
-<div class="bloque bloque-formula">
+<div class="bloque bloque-teoria">
   <p class="bloque-titulo">Tres reglas al escribir</p>
   <p>1) Cada orden termina en <strong>punto y coma</strong> <code>;</code>. 2) Lo que va entre
   <strong>llaves</strong> <code>{ }</code> es lo que se ejecuta. 3) Con <code>//</code> escribes un
   <strong>comentario</strong> (una nota que la placa ignora).</p>
+  <p>Búscalas en el sketch de la práctica de abajo: cada orden acaba en <code>;</code> y las llaves de
+  <code>void loop() { … }</code> encierran las cuatro órdenes que se repiten. Si falta un punto y coma o una llave,
+  Arduino IDE no sube el programa: abajo sale un mensaje de error (en inglés) que señala la línea del fallo o
+  la de justo después.</p>
 </div>
 
 <div class="bloque bloque-resuelto">

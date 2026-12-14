@@ -63,6 +63,9 @@
   brille a media luz? Para eso usamos <strong>PWM</strong> (modulación por ancho de
   pulso): la placa enciende y apaga el pin muchísimas veces por segundo; si está más
   tiempo encendido, el LED se ve más brillante. Nuestro ojo lo percibe como un brillo intermedio.</p>
+  <p>En los bloques, ese «cuánto rato» se indica con un número de 0 (siempre apagado) a 255 (siempre
+  encendido). Con 128, por ejemplo, el pin está encendido más o menos la mitad del tiempo y el LED luce a media
+  luz. Mira en la gráfica cómo cambia el ancho de los pulsos:</p>
   <figure><img src="../content/resources/graficaPWM.png" alt="Formas de onda PWM con distintos anchos de pulso y su valor de 0 a 255"><figcaption>Cuanto mayor es el tiempo en alto, más brillo. El valor va de 0 a 255.</figcaption></figure>
 </div>
 
@@ -84,7 +87,7 @@
 
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">El LED RGB del shield</p>
-  <p>Un <strong>LED RGB</strong> es en realidad tres LEDs en uno: rojo, verde y azul. Combinando el
+  <p>Un <strong>LED RGB</strong> (iniciales en inglés de rojo, verde y azul: <em>red, green, blue</em>) es en realidad tres LEDs en uno: rojo, verde y azul. Combinando el
   brillo (PWM) de cada color se consigue casi cualquier color. En el shield está conectado así:</p>
   <table class="tabla-datos">
     <tr><th>Color</th><th>Pin del shield</th></tr>
@@ -100,7 +103,7 @@
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · Colores y brillo</p>
   <p><strong>Parte 1 — Secuencia de colores.</strong> En el Bucle, escribe con bloques
-  <em>Escribir analógica (PWM)</em>:</p>
+  <em>Escribir analógica (PWM)</em> (categoría «Entrada/Salida»):</p>
   <ol>
     <li>Rojo a tope: pin 9 = 255, pines 11 y 10 = 0. Espera 1 s.</li>
     <li>Verde a tope: pin 11 = 255, pines 9 y 10 = 0. Espera 1 s.</li>
@@ -108,8 +111,17 @@
   </ol>
   <p>Sube el programa: el RGB del shield rota rojo → verde → azul.</p>
   <p><strong>Parte 2 — Brillo gradual (fade).</strong> Deja solo el canal rojo y hazlo subir de 0 a 255
-  poco a poco con un bucle. Este es el patrón de bloques (en el shield, usa el pin 9):</p>
-  <figure><img src="../content/resources/abp1.1.png" alt="Bloques que suben el valor PWM por escalones de 0 a 255 con esperas"><figcaption>Así sería por escalones. Con el bloque «contar con i desde 0 hasta 255 de 1» (categoría Control) queda mucho más corto: pon i como valor PWM y una espera pequeña dentro.</figcaption></figure>
+  poco a poco con un bucle. Primero mira la idea hecha por escalones (en el shield, usa el pin 9):</p>
+  <figure><img src="../content/resources/abp1.1.png" alt="Bloques que suben el valor PWM por escalones de 0 a 255 con esperas"><figcaption>Así sería por escalones: de 51 en 51, con una espera entre uno y otro.</figcaption></figure>
+  <p>Para que suba suave harían falta 256 escalones. En lugar de encajar 256 bloques, usa el bloque
+  <strong>«contar con i desde … hasta … de a …»</strong> (categoría «Control») y ponlo así: desde 0, hasta 255,
+  de a 1. Funciona como un «repetir» con contador: crea una variable, <code>i</code>, que empieza valiendo 0; hace
+  una vez lo que tiene dentro; suma 1 a <code>i</code> (el «de a 1» es el paso) y vuelve a empezar, hasta que
+  <code>i</code> llega a 255. De 0 a 255 de uno en uno salen <strong>256 vueltas</strong>. Dentro pon <em>Escribir
+  analógica (PWM)</em> en el pin 9 con la variable <code>i</code> como valor (el bloque de <code>i</code> está en
+  «Variables») y un <em>Esperar</em> pequeño: en cada vuelta, el brillo sube un poco.</p>
+  <p>¿Cuánto tarda en subir? Es el número de vueltas por la espera de cada una. Con 10&nbsp;ms, por ejemplo,
+  256 × 10 = 2560&nbsp;ms: unos 2,5 segundos.</p>
   <p><strong>Resultado esperado:</strong> el rojo se enciende gradualmente, como un amanecer.</p>
 </div>
 

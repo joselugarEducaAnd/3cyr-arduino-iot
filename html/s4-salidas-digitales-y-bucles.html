@@ -63,7 +63,9 @@
   o APAGADO (nivel bajo). Con ellas controlamos LEDs, zumbadores o relés. La placa Arduino trae un
   LED de prueba integrado en el <strong>pin 13</strong>… y el shield aprovecha ese mismo pin para su
   <strong>LED azul</strong>. Además añade un <strong>LED rojo en el pin 12</strong>. Son tus dos luces de
-  esta sesión.</p>
+  esta sesión. En los bloques, esos dos estados se eligen como <strong>On</strong> y <strong>Off</strong>; en el
+  código de texto los verás como <code>HIGH</code> y <code>LOW</code>, y a veces como 1 y 0: son formas distintas
+  de decir lo mismo.</p>
   <figure><img src="../content/resources/led_integrado.png" alt="LED integrado de la placa Arduino UNO señalado con una flecha"><figcaption>El LED «L» de la placa está en el pin 13, igual que el LED azul del shield.</figcaption></figure>
 </div>
 
@@ -79,7 +81,10 @@
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">2. Repetir un número exacto de veces</p>
   <p>El <strong>Bucle</strong> repite para siempre. Pero a veces queremos repetir algo un número
-  concreto de veces: para eso está el bloque <strong>repetir N veces</strong>, en la categoría «Control»:</p>
+  concreto de veces: para eso está el bloque <strong>repetir N veces</strong>, en la categoría «Control».
+  Lo que metes dentro se hace ese número de veces seguidas y, al terminar, el programa sigue con el bloque
+  que haya debajo. Es como decir «da 3 vueltas a la pista y luego estira». Si el «repetir» está dentro del
+  Bucle, cuando el Bucle acaba todo vuelve a empezar:</p>
   <figure><img src="../content/resources/act02-3.png" alt="Bloque repetir N veces de la categoría Control"></figure>
 </div>
 
@@ -104,7 +109,7 @@
   conectado a su pin. Vas a montarlo tú en el simulador, con lo aprendido en S2:</p>
   <ol>
     <li>En TinkerCAD, crea un circuito llamado <strong>S4 gemelo</strong> con un <strong>Arduino UNO</strong> y una protoboard, y monta un LED
-    con su resistencia de 220 Ω conectado al <strong>pin 13</strong> y a GND:
+    con su resistencia de 220 Ω conectado al <strong>pin 13</strong> y a GND (el negativo de la placa, 0 V):
     <figure><img src="../content/resources/s4_gemelo_pin13.png" alt="Montaje en TinkerCAD: del pin 13 un cable va a una columna central, la resistencia de 220 Ω y el ánodo del LED; el cátodo va a GND"></figure></li>
     <li>Así circula la corriente cuando el pin 13 se enciende:
     <figure><img src="../content/resources/s4_corriente_pin13.png" alt="Camino de la corriente desde el pin 13 por la resistencia y el LED hasta GND"><figcaption>Del pin 13 → resistencia → LED → de vuelta a GND. Esto es lo que el shield trae hecho.</figcaption></figure></li>

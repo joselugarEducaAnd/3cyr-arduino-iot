@@ -72,13 +72,17 @@
   <p>Leer una entrada solo tiene sentido si luego decidimos qué hacer. Para eso usamos
   la estructura condicional <strong>«si… entonces… si no…»</strong> (categoría «Lógica»): si el pulsador está
   pulsado, entonces enciende el LED; si no, apágalo. Es la misma idea que ya usabas en Scratch y en Python.</p>
+  <p>En STEAMakersBlocks el bloque se lee <strong>«si… hacer… sino»</strong>: lo que pongas en «hacer» ocurre
+  cuando la condición se cumple, y lo de «sino», cuando no se cumple. En «Lógica» tienes también un
+  <strong>«si… hacer»</strong> sin «sino»: si la condición no se cumple, no hace nada y el programa sigue con el
+  bloque de debajo. Es como un <code>if</code> sin <code>else</code> en Python.</p>
 </div>
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · El botón que enciende la luz</p>
   <ol>
-    <li>En el <strong>Bucle</strong>, encaja un bloque <strong>si… si no…</strong></li>
-    <li>Como condición, pon un bloque de comparar <strong>=</strong> (categoría «Lógica»). En el hueco de la izquierda,
+    <li>En el <strong>Bucle</strong>, encaja un bloque <strong>si… hacer… sino</strong> (categoría «Lógica»).</li>
+    <li>Como condición, pon un bloque de comparar <strong>=</strong> (categoría «Lógica»; de los dos que hay, el segundo, que solo compara si dos cosas son iguales o distintas). En el hueco de la izquierda,
     <strong>Leer digital Pin 2</strong> (el pulsador SW1); en el de la derecha, el valor <strong>Off</strong> (también en
     «Lógica»). Así la condición quiere decir «SW1 está pulsado».</li>
     <li>Dentro del «si»: <strong>escribir digital pin 13 On</strong> (LED azul). Dentro del «si no»:

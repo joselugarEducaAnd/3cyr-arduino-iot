@@ -71,11 +71,12 @@
   <figure><img src="../content/resources/potenciometros.png" alt="Varios tipos de potenciómetros reales"></figure>
 </div>
 
-<div class="bloque bloque-formula">
+<div class="bloque bloque-teoria">
   <p class="bloque-titulo">Convertir con mapear (map)</p>
   <p>La entrada analógica da 0–1023, pero el brillo PWM va de 0–255. El bloque <strong>mapear</strong>
-  (categoría «Matemáticas») convierte un rango en otro. Así, girando el potenciómetro controlas el brillo
-  de un LED de 0 a máximo.</p>
+  (categoría «Matemáticas») convierte un rango en otro. Por ejemplo, con la rueda a la mitad la entrada lee
+  unos 512, y mapear lo convierte en unos 128: el LED luce a media luz. Así, girando el potenciómetro controlas
+  el brillo de un LED de 0 a máximo.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -97,7 +98,8 @@
     <li>En <strong>Inicializar</strong>, pon el bloque <strong>Comunicaciones → Puerto serie → Iniciar
     Baudios</strong> y cambia el número a <strong>9600</strong> (viene en 2400). En el Bucle, añade el bloque
     <strong>Enviar</strong> de la misma categoría con el valor leído, y una espera pequeña (100 ms). Sube el
-    programa.</li>
+    programa. (El <strong>puerto serie</strong> es la conversación por el cable USB entre la placa y el ordenador,
+    y los <strong>baudios</strong>, su velocidad: la placa y el monitor serie tienen que usar la misma, 9600.)</li>
     <li>Gira la rueda del shield: el rojo del RGB sube y baja de brillo. Y si abres el
     <strong>monitor serie</strong> de Arduino IDE (icono de la lupa), verás desfilar el número real que está
     leyendo la placa (0–1023). Ese «espía» te va a servir en la tarea.</li>
@@ -106,7 +108,7 @@
 
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">La luz como sensor: la LDR</p>
-  <p>Una <strong>LDR</strong> (fotorresistencia) cambia su resistencia según la luz que recibe. Con ella
+  <p>Una <strong>LDR</strong> (del inglés <em>Light Dependent Resistor</em>, resistencia que depende de la luz; también se llama fotorresistencia) cambia su resistencia según la luz que recibe. Con ella
   la placa «ve» si hay mucha o poca luz: es el sensor de una <strong>farola automática</strong> que se
   enciende de noche. En el shield está en <strong>A1</strong>; tápala con la mano y la lectura cambia.</p>
   <figure><img src="../content/resources/ldr_tc.png" alt="Fotorresistencia LDR en TinkerCAD"></figure>
@@ -149,6 +151,22 @@
   </table>
 </div>
 
+<div class="bloque bloque-teoria">
+  <p class="bloque-titulo">Decidir con un umbral</p>
+  <p>Para que una farola decida, la placa tiene que convertir un número (la lectura de la LDR) en un sí o un no:
+  «hay poca luz» o «hay luz». Para eso se elige un <strong>umbral</strong>: el número frontera que separa las dos
+  situaciones. Es como la nota de corte de un examen: con un 5 de umbral, por debajo es suspenso y desde el 5,
+  aprobado.</p>
+  <p>En los bloques, la lectura se compara con el umbral con un bloque de comparar de «Lógica»: el
+  <strong>primero</strong> de los dos «=», que en su desplegable deja elegir <strong>&lt;</strong> (menor que) o
+  <strong>&gt;</strong> (mayor que). Ese bloque va como condición de un «si… hacer… sino». Cuál de los dos signos
+  usar depende de tu sensor: mira antes en el monitor serie si, al tapar la LDR, el número <strong>sube o
+  baja</strong>.</p>
+  <p>Si necesitas más de dos casos (por ejemplo, tres colores según la temperatura), pulsa el <strong>+</strong>
+  del bloque «si»: añade una rama <strong>«sino si»</strong> con su propia condición, como el <code>elif</code> de
+  Python. La placa mira las condiciones de arriba abajo y hace solo la primera que se cumple.</p>
+</div>
+
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Pruébalo tú: ¿dónde pongo el umbral?</p>
   <p>Estas son veinte lecturas de la LDR, diez con luz y diez tapándola. Mueve el umbral hasta que la farola acierte siempre.</p>
@@ -165,7 +183,7 @@
   <ul>
     <li>Usa el monitor serie («el espía») para ver qué valores da A1 con luz normal y tapándola con la
     mano, y <strong>elige tu umbral</strong> entre medias.</li>
-    <li>Con un bloque <strong>si… si no…</strong>, compara la lectura de A1 con tu umbral y actúa sobre el LED.</li>
+    <li>Con un bloque <strong>si… hacer… sino</strong>, compara la lectura de A1 con tu umbral y actúa sobre el LED.</li>
   </ul>
   <p>Hazlo en un proyecto llamado <strong>D farola</strong>. Añade a la tarea <strong>«Tareas de Arduino (S2–S7)»</strong> la captura de bloques como <strong>d_bloques.png</strong> y el vídeo donde se vea la farola encenderse al tapar la LDR (papelito con iniciales y curso) como <strong>d_farola.mp4</strong>. Y como esta es la última de la serie, <strong>ahora sí: pulsa «Entregar»</strong> con todos los archivos de S2–S7 dentro.</p>
 </div>

@@ -98,7 +98,8 @@ se llama «placa de pruebas pequeña»), que ya trae los raíles de alimentació
 disponible a lo largo de toda la placa.</p>
 <figure><img src="../content/resources/buses_proto.png" alt="Raíles de alimentación de la protoboard"></figure>
 <p><strong>Tiras de conectores</strong> — el centro de la placa. Son grupos de <strong>5 orificios
-unidos en vertical</strong>. El canal del medio separa la mitad de arriba de la de abajo.</p>
+unidos en vertical</strong> (cada tira es una columna de 5). El canal del medio separa la mitad de arriba de
+la de abajo. Todo lo que pinches en una misma tira queda unido, como si lo hubieras soldado.</p>
 <figure><img src="../content/resources/tiras_proto.png" alt="Tiras de conectores de la protoboard"></figure>
 <div class="bloque bloque-formula">
   <p class="bloque-titulo">Regla imprescindible</p>
@@ -115,9 +116,11 @@ llamados cables DuPont).</p>
 <figure><img src="../content/resources/cables_dupont.png" alt="Cables puente o jumpers DuPont"></figure>
 
 <h2>3. El LED y la resistencia</h2>
-<p>Un <strong>LED</strong> es un diodo que emite luz. Tiene <strong>polaridad</strong>: la patita larga
+<p>Un <strong>LED</strong> (del inglés <em>Light-Emitting Diode</em>, diodo emisor de luz) es una
+pequeña luz que solo deja pasar la corriente en un sentido. Por eso tiene <strong>polaridad</strong>: la patita larga
 (ánodo, +) y la corta (cátodo, −). Si lo conectas al revés, no luce. Y <strong>siempre</strong> se
-acompaña de una <strong>resistencia</strong>, que limita la corriente para que el LED no se queme.</p>
+acompaña de una <strong>resistencia</strong> en serie (uno detrás de otro, en el mismo camino de la
+corriente), que limita la corriente para que el LED no se queme.</p>
 <figure><img src="../content/resources/anodocatodoled.png" alt="Ánodo (patita larga) y cátodo (patita corta) de un LED"></figure>
 <div class="bloque bloque-formula">
   <p class="bloque-titulo">Regla de oro</p>
@@ -141,7 +144,7 @@ Con símbolos se dibuja así:</p>
     <strong>raíl +</strong> (el rojo).</li>
     <li>Con otro <strong>cable puente</strong>, une la columna del <strong>cátodo</strong> con el
     <strong>raíl −</strong> (el negro).</li>
-    <li>Alimenta los raíles con un <strong>portapilas</strong> (más adelante, en la S4, será la placa
+    <li>Alimenta los raíles con un <strong>portapilas</strong> (más adelante será la placa
     Arduino): el <strong>+</strong> al raíl + y el <strong>−</strong> al raíl −.</li>
     <li>Pulsa <strong>«Iniciar simulación»</strong>: el LED debe iluminarse.</li>
   </ol>
