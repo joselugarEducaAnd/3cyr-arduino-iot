@@ -67,8 +67,8 @@
 </div>
 
 <h2>1. Ver el código que generan los bloques</h2>
-<p>En STEAMakersBlocks, pulsa <strong>«ver código»</strong>: a la derecha aparece el sketch. Cópialo con
-el botón de <strong>copiar</strong>. Ese texto es exactamente lo que entiende la placa.</p>
+<p>En STEAMakersBlocks, pulsa la flechita junto a «Bloques» y elige <strong>«Ver código»</strong>, como en la S3: aparece el
+sketch. Cópialo con el botón <strong>Copiar</strong>. Arduino IDE traduce ese texto a lo que entiende la placa.</p>
 <figure><img src="../content/resources/copiar_codigo_AB.png" alt="Ver y copiar el código generado en STEAMakersBlocks"></figure>
 
 <h2>2. La estructura de un sketch</h2>
@@ -106,8 +106,9 @@ otras que ya conoces en bloques, con lo que hace cada una:</p>
   <strong>comentario</strong> (una nota que la placa ignora).</p>
   <p>Búscalas en el sketch de la práctica de abajo: cada orden acaba en <code>;</code> y las llaves de
   <code>void loop() { … }</code> encierran las cuatro órdenes que se repiten. Si falta un punto y coma o una llave,
-  Arduino IDE no sube el programa: abajo sale un mensaje de error (en inglés) que señala la línea del fallo o
-  la de justo después.</p>
+  Arduino IDE no sube el programa: sale un mensaje de error en inglés y se marca la línea del fallo o
+  la de justo después. En este ejemplo falta el <code>;</code> de la línea 12, y la marcada es la 13:</p>
+  <figure><img src="../content/resources/ide2_error.png" alt="Arduino IDE con la línea 13 marcada en rojo y el mensaje Compilation error: expected ; before digitalWrite; a la orden delay de la línea 12 le falta el punto y coma" style="max-width:853px;width:100%;height:auto;"><figcaption>«expected ';' before…» quiere decir «esperaba un punto y coma antes de…».</figcaption></figure>
 </div>
 
 <div class="bloque bloque-resuelto">
@@ -125,7 +126,7 @@ void loop() {
 }</code></pre>
   <p>Cámbialo <strong>escribiendo</strong> (sin bloques) para que el LED esté encendido
   <strong>solo 200&nbsp;ms</strong> y apagado <strong>1&nbsp;segundo</strong>. Pégalo en <strong>Arduino IDE</strong>, súbelo a la placa y comprueba en el
-  <strong>LED azul del shield</strong> que parpadea más rápido al encender. (Este sketch es, exactamente, el
+  <strong>LED azul del shield</strong> que da un destello corto y luego espera un segundo apagado. (Este sketch es, exactamente, el
   parpadeo de tu primera práctica: el pin 13 es el LED azul. En casa puedes probarlo igual en TinkerCAD.)</p>
 </div>
 
@@ -137,12 +138,17 @@ void loop() {
   <strong>encendido 2 segundos</strong> y se apaga. Debes:</p>
   <ol>
     <li>Declarar los dos pines como salida en <code>setup()</code>.</li>
-    <li>Escribir la secuencia completa dentro de <code>loop()</code>.</li>
+    <li>Escribir la secuencia completa dentro de <code>loop()</code>. Para los 3 destellos no necesitas ninguna orden nueva: te bastan las de la tabla.</li>
     <li>Añadir al menos un <strong>comentario</strong> con <code>//</code> que explique una parte del código.</li>
   </ol>
   <p>Esta secuencia no la has hecho en bloques en ninguna sesión: no vale el código que genera STEAMakersBlocks
   (tampoco montando esta secuencia en bloques y copiando su «Ver código»).</p>
-  <p>Pruébalo en el shield (desde Arduino IDE) o en TinkerCAD (un Arduino con LEDs en los pines 12 y 13), y entrega el código en un único archivo de texto llamado <strong>s8_sketch.txt</strong> en su propia tarea de Classroom («Programa en texto»); esta sí se entrega ya: súbelo y pulsa <strong>«Entregar»</strong>.</p>
+  <p>Pruébalo en el shield (desde Arduino IDE) o en TinkerCAD (un Arduino con LEDs en los pines 12 y 13), y entrega el código en un archivo de texto:</p>
+  <ol>
+    <li>En Arduino IDE, selecciona todo tu código y cópialo.</li>
+    <li>Abre el editor de textos del ordenador (<strong>Pluma</strong>), pégalo y guárdalo como <strong>s8_sketch.txt</strong>.</li>
+    <li>Súbelo a su propia tarea de Classroom, <strong>«Programa en texto»</strong>. Esta sí se entrega ya: pulsa <strong>«Entregar»</strong>.</li>
+  </ol>
 </div>
 
 <div class="bloque bloque-dua">

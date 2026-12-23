@@ -73,16 +73,34 @@ dato (por ejemplo, la temperatura o un número) y otra lo <strong>recibe</strong
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · Emisor y receptor</p>
-  <p>Trabajáis en pareja: uno programa la placa A y otro la B, cada uno en su ordenador, en
-  <strong>makecode.microbit.org</strong> (abrid «Nuevo proyecto»).</p>
-  <p><strong>Placa A (emisora):</strong> en «al iniciar», el bloque <em>radio establecer grupo</em> con el
-  <strong>número de vuestra pareja</strong> (os lo doy en clase). En «para siempre», <em>radio enviar
-  número</em> con la <em>temperatura</em> (categoría Entrada) y una <em>pausa</em> de 1000 ms.</p>
-  <p><strong>Placa B (receptora):</strong> el mismo grupo de radio en «al iniciar». Dentro de
-  <em>al recibir radio receivedNumber</em>, pon <em>mostrar número</em> y arrastra dentro <em>receivedNumber</em>.</p>
-  <p><strong>Pasar el programa a la placa:</strong> conecta la micro:bit por USB, pulsa los tres puntos junto
-  a «Descargar» → <em>Conectar dispositivo</em>, emparéjala y pulsa <strong>Descargar</strong>. (Si no conecta, pulsa <strong>Descargar</strong> y arrastra el archivo <em>.hex</em> a la unidad <strong>MICROBIT</strong>.) ¡Ya tienes dos
-  «cosas» comunicándose! Si dos parejas usan el mismo grupo, os llegarán los datos de la otra.</p>
+  <p>Trabajáis en pareja: uno programa la placa A y otro la B, cada uno en su ordenador. Abrid
+  <strong>makecode.microbit.org</strong> con <strong>Chrome</strong> y pulsad «Nuevo proyecto». En las imágenes el grupo de radio es el 7: vosotros
+  poned el <strong>número de vuestra pareja</strong>, que os doy en clase, y el mismo en las dos placas.</p>
+  <p><strong>Placa A (emisora).</strong> Envía su temperatura cada segundo:</p>
+  <ol>
+    <li>En «al iniciar», pon <em>radio establecer grupo</em> (categoría Radio) con vuestro número.</li>
+    <li>En «para siempre», pon <em>radio enviar número</em> (Radio) y, en su hueco, <em>temperatura</em> (Entrada).</li>
+    <li>Debajo, una <em>pausa</em> (Básico) de 1000 ms.</li>
+  </ol>
+  <figure><img src="../content/resources/mb_emisora.png" alt="Bloques de la placa A: al iniciar, radio establecer grupo 7; para siempre, radio enviar número temperatura y pausa de 1000 ms" style="max-width:460px;width:100%;height:auto;"></figure>
+  <p><strong>Placa B (receptora).</strong> Enseña en sus luces el número que le llega:</p>
+  <ol>
+    <li>En «al iniciar», el mismo <em>radio establecer grupo</em>, con el mismo número.</li>
+    <li>Saca <em>al recibir radio recibirNúmero</em> (Radio) y mete dentro <em>mostrar número</em> (Básico).</li>
+    <li>Arrastra el óvalo rojo <em>recibirNúmero</em> desde la cabecera hasta el hueco de <em>mostrar número</em>.</li>
+  </ol>
+  <figure><img src="../content/resources/mb_receptora.png" alt="Bloques de la placa B: al iniciar, radio establecer grupo 7; al recibir radio recibirNúmero, mostrar número recibirNúmero" style="max-width:400px;width:100%;height:auto;"></figure>
+  <p><strong>Pasar el programa a la placa:</strong></p>
+  <ol>
+    <li>Conecta la micro:bit por USB, pulsa los tres puntos que hay junto a «Descargar» y elige <strong>Conectar dispositivo</strong>.
+    Sigue los pasos hasta emparejarla.
+    <figure><img src="../content/resources/mb_conectar.png" alt="Botón Descargar de MakeCode con el menú de los tres puntos abierto: Conectar dispositivo, Descargar como archivo y Ayuda" style="max-width:480px;width:100%;height:auto;"></figure></li>
+    <li>Pulsa <strong>Descargar</strong>: el programa pasa a la placa.</li>
+    <li>Si no conecta, elige en ese menú <strong>Descargar como archivo</strong> y arrastra el archivo <em>.hex</em> a la unidad
+    <strong>MICROBIT</strong>.</li>
+  </ol>
+  <p>La placa B va algo retrasada: es normal, porque cada número tarda en pasar por las luces.</p>
+  <p>¡Ya tenéis dos «cosas» comunicándose! Si os llegan números que no son vuestros, otra pareja está usando vuestro grupo.</p>
 </div>
 
 <h2>2. De la radio a la nube: la pasarela</h2>
@@ -98,7 +116,7 @@ o lo sube a un servicio en internet. Este es el camino de los datos:</p>
   <rect class="b" x="8" y="27" width="120" height="46" rx="8"/><text class="t" x="68" y="47" text-anchor="middle">micro:bit</text><text class="s" x="68" y="63" text-anchor="middle">sensores</text>
   <text class="s" x="185" y="42" text-anchor="middle">radio</text>
   <line class="a" x1="130" y1="50" x2="240" y2="50"/>
-  <rect class="b" x="242" y="27" width="130" height="46" rx="8"/><text class="t" x="307" y="47" text-anchor="middle">micro:bit</text><text class="s" x="307" y="63" text-anchor="middle">pasarela (hub)</text>
+  <rect class="b" x="242" y="27" width="130" height="46" rx="8"/><text class="t" x="307" y="47" text-anchor="middle">micro:bit</text><text class="s" x="307" y="63" text-anchor="middle">pasarela</text>
   <text class="s" x="427" y="42" text-anchor="middle">USB / serie</text>
   <line class="a" x1="374" y1="50" x2="480" y2="50"/>
   <rect class="b" x="482" y="27" width="110" height="46" rx="8"/><text class="t" x="537" y="47" text-anchor="middle">ordenador</text><text class="s" x="537" y="63" text-anchor="middle">recoge datos</text>
@@ -110,10 +128,16 @@ o lo sube a un servicio en internet. Este es el camino de los datos:</p>
 </figure>
 
 <p>En clase haremos la parte real hasta el ordenador: la placa B pasa a ser la <strong>pasarela</strong>.
-Dentro de <em>al recibir radio receivedNumber</em>, añade el bloque <em>serie escribir valor "temp" =
-receivedNumber</em> (categoría Serie) y vuelve a descargar. Con la placa conectada por USB, pulsa
-<strong>Mostrar datos Dispositivo</strong> (debajo del simulador): verás llegar los números en el
-<strong>visor de datos</strong>. Ese es el primer eslabón de la <strong>telemetría</strong> (enviar medidas a distancia, sin ir a leerlas al sitio) hacia la nube. Si en tu ordenador el
+Haced estos cambios en su programa:</p>
+<ol>
+  <li>Abre <strong>Avanzado</strong> → <strong>Serial</strong> y saca <em>serial escribir valor "x" = 0</em>. Ponlo debajo de
+  <em>mostrar número</em>.</li>
+  <li>Cambia la x por <strong>temp</strong> y pon en el otro hueco el óvalo <em>recibirNúmero</em>.
+  <figure><img src="../content/resources/mb_pasarela.png" alt="Bloques de la pasarela: al recibir radio recibirNúmero, mostrar número recibirNúmero y serial escribir valor temp = recibirNúmero" style="max-width:540px;width:100%;height:auto;"></figure></li>
+  <li>Vuelve a descargarlo y deja la placa conectada por USB.</li>
+  <li>Pulsa <strong>Mostrar datos Dispositivo</strong>, debajo del simulador: llegan los números al <strong>visor de datos</strong>.</li>
+</ol>
+<p> Ese es el primer eslabón de la <strong>telemetría</strong> (enviar medidas a distancia, sin ir a leerlas al sitio) hacia la nube. Si en tu ordenador el
 visor no aparece, te lo enseño proyectado desde el mío.</p>
 
 <h2>3. Protocolos de comunicación IoT</h2>
@@ -128,6 +152,8 @@ usan Bluetooth; las dos micro:bit de la práctica, su radio. Para elegir uno se 
 <p>Algunos protocolos forman una <strong>red en malla</strong>: cada aparato, además de enviar sus mensajes,
 reenvía los de los demás. Si la bombilla del fondo del jardín no llega hasta la centralita de casa, le pasa el
 mensaje a la del porche, que sí llega: así la red llega más lejos que cada aparato por separado.</p>
+<p>Ten en cuenta que, sin ayuda, ninguno de los cuatro protocolos de la tabla llega muy lejos: lo normal son unas decenas de metros,
+y las paredes lo acortan. Además, Zigbee y Z-Wave no salen solos a internet: necesitan una centralita que haga de pasarela.</p>
 <p>La tabla compara los cuatro protocolos más usados: sus características básicas y en qué aparatos los
 encontrarás. La necesitarás en la tarea y en la ficha IoT de tu sistema:</p>
 <table class="tabla-datos">
@@ -136,7 +162,7 @@ encontrarás. La necesitarás en la tarea y en la ficha IoT de tu sistema:</p>
     <tr><td><strong>BLE</strong> (Bluetooth Low Energy)</td><td>Corto alcance, muy poco consumo, fácil con el móvil.</td><td>Pulseras, auriculares, sensores de proximidad.</td></tr>
     <tr><td><strong>Zigbee</strong></td><td>Poco consumo; forma una <em>red en malla</em> (los aparatos se reenvían los mensajes).</td><td>Domótica: bombillas, sensores del hogar.</td></tr>
     <tr><td><strong>Z-Wave</strong></td><td>También malla y bajo consumo; usa frecuencias distintas para no interferir con el WiFi.</td><td>Alarmas y automatización del hogar.</td></tr>
-    <tr><td><strong>WiFi</strong></td><td>Mucho alcance y datos, pero consume más.</td><td>Cámaras, altavoces inteligentes.</td></tr>
+    <tr><td><strong>WiFi</strong></td><td>Cubre una casa, mueve muchos datos y da salida a internet a través del router, pero consume bastante más.</td><td>Cámaras, altavoces inteligentes.</td></tr>
   </tbody>
 </table>
 <div class="bloque bloque-formula">
@@ -150,11 +176,11 @@ encontrarás. La necesitarás en la tarea y en la ficha IoT de tu sistema:</p>
   <p class="bloque-titulo">Tarea S9 · Responde en el documento</p>
   <p>Tras la práctica con las micro:bit, abre <strong>tu documento de respuestas</strong> (el mismo que empezaste en la S1, dentro de la tarea «Mis respuestas (S1 y S9)» de Classroom) y responde:</p>
   <ol>
-    <li>Quieres ver desde casa, en una página web, la <strong>temperatura del huerto</strong> del instituto.
-    Escribe la <strong>cadena completa de aparatos</strong>, desde el sensor hasta la web: ¿cuál haría de
-    <strong>pasarela</strong> y qué tendría que hacer el ordenador?</li>
+    <li>Quieres ver desde casa, en una página web, la <strong>temperatura del huerto</strong> del instituto. En el huerto no hay
+    ordenador. Di qué aparatos pondrías <strong>en el huerto</strong> y cuáles <strong>dentro del edificio</strong>, cuál hace de
+    <strong>pasarela</strong> y por qué, y qué dejarías de ver en la web si alguien <strong>apagara el ordenador</strong>.</li>
     <li>Un <strong>sensor de humedad</strong> en un huerto a 200 m de casa, con una pila que debe durar un
-    año: ¿BLE, Zigbee o WiFi? Justifícalo con dos características de la tabla de protocolos.</li>
+    año: ¿BLE, Zigbee o WiFi? Puedes poner más aparatos del mismo tipo por el camino. Justifícalo con dos características de la tabla de protocolos.</li>
     <li>Un <strong>timbre</strong> que avisa al móvil cuando alguien llama a la puerta: ¿Zigbee o WiFi? ¿Por qué?</li>
   </ol>
   <p>Ahora sí: con las dos partes completas (S1 y S9), pulsa <strong>«Entregar»</strong> en la tarea de Classroom. No hace falta adjuntar nada: el documento ya está dentro.</p>

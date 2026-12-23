@@ -68,16 +68,17 @@
 </div>
 
 <div class="bloque bloque-formula">
-  <p class="bloque-titulo">Qué debe tener tu sistema (mínimo común)</p>
+  <p class="bloque-titulo">Qué debe tener tu sistema, como mínimo</p>
   <ul>
     <li>Al menos <strong>una entrada</strong> del shield: pulsador (2/3), potenciómetro (A0),
     sensor de luz (A1) o de temperatura (A2).</li>
-    <li>Un <strong>programa en bloques</strong> que use, como mínimo, un <strong>bucle</strong> y un
-    <strong>condicional</strong>.</li>
+    <li>Un <strong>programa en bloques</strong> que use, como mínimo, un <strong>condicional</strong> y un
+    <strong>bucle</strong> puesto por vosotros: un «repetir» o un «contar con». El Bucle principal, el que ya trae todo programa, no
+    cuenta.</li>
     <li>Al menos <strong>una salida</strong> del shield: LED azul/rojo (13/12), LED RGB (9-11-10) o
     zumbador (5).</li>
     <li><strong>Montaje real en el shield</strong> y <strong>gemelo en TinkerCAD</strong> (circuito llamado <strong>S10 gemelo</strong>): monta en la protoboard virtual el circuito equivalente (es el «plano» de tu sistema y demuestra que sabes qué hay
-    por dentro). Si no hicisteis los gemelos opcionales, os sirven de modelo las imágenes de montaje de la S4 y la S5.</li>
+    por dentro). Abajo tenéis cómo montar cada pieza.</li>
   </ul>
 </div>
 
@@ -89,8 +90,8 @@
     <tr><td>Alarma con desactivación</td><td>LDR o pulsador → zumbador + LED rojo; SW2 la apaga</td></tr>
     <tr><td>Lámpara por tramos</td><td>Potenciómetro (A0) → un color distinto del RGB en cada tramo del giro</td></tr>
     <tr><td>Semáforo con botón de peatón</td><td>SW1 (2) → secuencia de colores del RGB</td></tr>
-    <tr><td>Aviso de calor</td><td>LM35 (A2) → por encima del umbral que elijáis, LED rojo parpadeando; por debajo, LED azul fijo</td></tr>
-    <tr><td>Timbre musical accesible</td><td>SW2 (3) → melodía RTTTL + luz a la vez</td></tr>
+    <tr><td>Aviso de calor</td><td>LM35 (A2) → LED rojo y LED azul: decidid vosotros cuándo y cómo avisa cada uno</td></tr>
+    <tr><td>Timbre de dos llamadas</td><td>SW1 (2) y SW2 (3) → una melodía y una luz distintas para cada botón</td></tr>
   </table>
   <p>…o cualquier otra que se os ocurra (¡consultádmela antes!).</p>
   <p><strong>Ojo:</strong> no vale repetir sin más una práctica o una tarea que ya hayáis hecho (la lámpara de
@@ -100,12 +101,38 @@
   a 0 o a 255 (sin mezclar colores).</p>
 </div>
 
+<div class="bloque bloque-teoria">
+  <p class="bloque-titulo">Cómo montar cada pieza en el gemelo de TinkerCAD</p>
+  <p>Buscad en la tabla las piezas de vuestro sistema. Si ya hicisteis los gemelos opcionales, os sirven tal cual.</p>
+  <table class="tabla-datos">
+    <tr><th>Pieza</th><th>Cómo se conecta</th></tr>
+    <tr><td>LED</td><td>Imagen de la S4, cada uno a su pin (13 o 12).</td></tr>
+    <tr><td>LED RGB</td><td>Imagen de la S5.</td></tr>
+    <tr><td>Pulsador</td><td>Esquema de la S6 (SW1 al pin 2, SW2 al pin 3).</td></tr>
+    <tr><td>Potenciómetro</td><td>Imagen de la S7.</td></tr>
+    <tr><td>Sensor de luz (fotorresistencia)</td><td>Una patilla a 5V y la otra a A1. Desde ese mismo punto, una resistencia de 10 kΩ a GND.</td></tr>
+    <tr><td>Sensor de temperatura</td><td>TinkerCAD no tiene el LM35: usad el TMP36, con la cara plana hacia ti: la patilla izquierda a 5V, la del centro a A2 y la derecha a GND.</td></tr>
+    <tr><td>Zumbador (en TinkerCAD, «piezo»)</td><td>La patilla + al pin 5 y la otra a GND.</td></tr>
+  </table>
+  <p>Con la fotorresistencia o el TMP36, los números no serán los del shield. Miradlos en el monitor serie de TinkerCAD y, en el
+  gemelo, cambiad solo el umbral. Si con la fotorresistencia suben cuando en el shield bajan, intercambiadla con la resistencia.</p>
+  <p>Si TinkerCAD no tiene vuestra pieza, o la melodía no suena igual, basta con el circuito bien conectado y el mismo código.</p>
+</div>
+
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea de hoy · Del papel al shield</p>
   <ol>
     <li><strong>Analizad y diseñad:</strong> elegid la idea y escribid en una frase qué hará vuestro
     sistema y qué tiene de nuevo. Dibujad en papel el esquema <em>entrada → programa → salida</em> con los
-    pines que vais a usar (por ejemplo: <em>LDR (A1) → si hay poca luz… → LED azul (13) y zumbador (5)</em>).</li>
+    pines que vais a usar. Así sería el de la práctica del botón de la S6:
+    <figure><svg viewBox="0 0 720 150" role="img" aria-label="Esquema de la práctica del botón: entrada, pulsador SW1 en el pin 2; programa, si está pulsado, enciende, y si no, apaga; salida, LED azul en el pin 13" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<rect width="720" height="150" fill="#fdfaf8"/>
+<g fill="#fff" stroke="#8a3f24" stroke-width="2.5"><rect x="10" y="40" width="180" height="90" rx="10"/><rect x="250" y="40" width="220" height="90" rx="10"/><rect x="530" y="40" width="180" height="90" rx="10"/></g>
+<g stroke="#8a3f24" stroke-width="3"><line x1="194" y1="85" x2="236" y2="85"/><line x1="474" y1="85" x2="516" y2="85"/></g>
+<g fill="#8a3f24"><path d="M234,78 L246,85 L234,92 z"/><path d="M514,78 L526,85 L514,92 z"/></g>
+<g font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" text-anchor="middle"><g font-size="14" font-weight="bold" fill="#8a3f24"><text x="100" y="26">ENTRADA</text><text x="360" y="26">PROGRAMA</text><text x="620" y="26">SALIDA</text></g>
+<g font-size="15" fill="#333"><text x="100" y="80">Pulsador SW1</text><text x="100" y="104">pin 2</text><text x="360" y="80">Si está pulsado, enciende.</text><text x="360" y="104">Si no, apaga.</text><text x="620" y="80">LED azul</text><text x="620" y="104">pin 13</text></g></g>
+</svg></figure></li>
     <li><strong>Programad</strong> en STEAMakersBlocks el proyecto <strong>S10 sistema</strong>, con su
     bucle y su condicional.</li>
     <li><strong>Montad el gemelo</strong> en TinkerCAD (circuito <strong>S10 gemelo</strong>) y simuladlo.</li>
@@ -114,7 +141,7 @@
   </ol>
   <p>Antes de salir, añadid a la tarea <strong>«Sistema propio: programa + ficha IoT + demo»</strong> de
   Classroom lo que ya tengáis (la captura <strong>s10_programa.png</strong> y la del gemelo,
-  <strong>s10_gemelo.png</strong>), <strong>sin pulsar «Entregar»</strong>: la tarea se cierra en la S11,
+  <strong>s10_gemelo.png</strong>, que se hace con la tecla Impr Pant y se recorta para que se vea solo el circuito), <strong>sin pulsar «Entregar»</strong>: la tarea se cierra en la S11,
   con la ficha IoT y la demo.</p>
 </div>
 

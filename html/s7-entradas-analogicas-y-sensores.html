@@ -91,18 +91,22 @@
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · Lámpara regulable (y un espía: el monitor serie)</p>
   <ol>
-    <li>En el <strong>Bucle</strong>: lee la entrada <strong>A0</strong> (potenciómetro), pásala por
-    <strong>mapear</strong> (de 0–1023 a 0–255) y escribe el resultado como PWM en el <strong>pin 9</strong>
-    (canal rojo del RGB). El patrón de bloques es este:
+    <li>Crea dos variables de tipo Número: <code>valor_entrada</code> e <code>intensidad_led</code>. En el <strong>Bucle</strong>, guarda
+    en la primera la lectura de <strong>A0</strong> (potenciómetro) y en la segunda, el resultado de <strong>mapear</strong> esa lectura
+    (de 0–1023 a 0–255). Después escribe <code>intensidad_led</code> como PWM en el <strong>pin 9</strong> (canal rojo del RGB). Queda así:
     <figure><img src="../content/resources/s7_lampara.png" alt="Bloques: valor_entrada toma Leer analógica Pin A0; intensidad_led toma mapear de 0-1023 a 0-255; Escribir analógica (PWM) Pin 9 con intensidad_led"><figcaption>En el shield: entrada A0, salida pin 9.</figcaption></figure></li>
-    <li>En <strong>Inicializar</strong>, pon el bloque <strong>Comunicaciones → Puerto serie → Iniciar
-    Baudios</strong> y cambia el número a <strong>9600</strong> (viene en 2400). En el Bucle, añade el bloque
-    <strong>Enviar</strong> de la misma categoría con el valor leído, y una espera pequeña (100 ms). Sube el
-    programa. (El <strong>puerto serie</strong> es la conversación por el cable USB entre la placa y el ordenador,
-    y los <strong>baudios</strong>, su velocidad: la placa y el monitor serie tienen que usar la misma, 9600.)</li>
-    <li>Gira la rueda del shield: el rojo del RGB sube y baja de brillo. Y si abres el
-    <strong>monitor serie</strong> de Arduino IDE (icono de la lupa), verás desfilar el número real que está
-    leyendo la placa (0–1023). Ese «espía» te va a servir en la tarea.</li>
+    <li>Ahora, el espía. La placa puede mandar al ordenador, por el cable USB, el número que está leyendo: a esa conversación
+    se le llama <strong>puerto serie</strong>. En <strong>Inicializar</strong>, pon <strong>Iniciar Baudios</strong> (categoría
+    Comunicaciones → Puerto serie) y cambia 2400 por <strong>9600</strong>. Los baudios son la velocidad: tiene que ser la misma en
+    la placa y en el ordenador.</li>
+    <li>En el <strong>Bucle</strong>, debajo de lo que ya tienes, pon <strong>Enviar</strong> (misma categoría) con el valor leído y un
+    <strong>Esperar</strong> de 100 ms. El programa completo queda así:
+    <figure><img src="../content/resources/s7_bloques_serie.png" alt="Programa completo: en Inicializar, Iniciar Baudios 9600; en el Bucle, leer A0, mapear, escribir en el pin 9, Enviar valor_entrada con salto de línea y Esperar 100 milisegundos" style="max-width:810px;width:100%;height:auto;"></figure></li>
+    <li>Sube el programa y gira la rueda del shield: el rojo del RGB sube y baja de brillo.</li>
+    <li>En Arduino IDE, abre el <strong>monitor serie</strong> con el icono de la lupa (<strong>1</strong>) y comprueba que pone
+    <strong>9600 baudios</strong> (<strong>2</strong>). Verás desfilar lo que lee la placa, de 0 a 1023. Los números salen con
+    «.00» detrás: no le hagas caso.
+    <figure><img src="../content/resources/ide2_monitor.png" alt="Monitor Serie de Arduino IDE abierto en la parte de abajo: 1, el icono de la lupa, arriba a la derecha; 2, la velocidad, 9600 baudios. Debajo salen los valores 710.00, 747.00, 783.00 y 816.00" style="max-width:853px;width:100%;height:auto;"></figure></li>
   </ol>
 </div>
 
@@ -138,20 +142,6 @@
 </div>
 
 <div class="bloque bloque-teoria">
-  <p class="bloque-titulo">Los sensores en el mundo IoT</p>
-  <p>En el <strong>Internet de las Cosas</strong>, miles de sensores como los de tu shield recogen datos del
-  entorno y los envían por la red para tomar decisiones. Algunos ejemplos reales:</p>
-  <table class="tabla-datos">
-    <tr><th>Sensor</th><th>Aplicación IoT real</th></tr>
-    <tr><td>Temperatura y humedad</td><td>Invernaderos y neveras inteligentes que avisan al móvil.</td></tr>
-    <tr><td>Movimiento</td><td>Alarmas y luces que se encienden al detectar presencia.</td></tr>
-    <tr><td>Calidad del aire</td><td>Estaciones que miden la contaminación de una ciudad.</td></tr>
-    <tr><td>Humedad del suelo</td><td>Riego automático que solo riega cuando hace falta.</td></tr>
-    <tr><td>Nivel / distancia</td><td>Contenedores de basura que avisan cuando están llenos.</td></tr>
-  </table>
-</div>
-
-<div class="bloque bloque-teoria">
   <p class="bloque-titulo">Decidir con un umbral</p>
   <p>Para que una farola decida, la placa tiene que convertir un número (la lectura de la LDR) en un sí o un no:
   «hay poca luz» o «hay luz». Para eso se elige un <strong>umbral</strong>: el número frontera que separa las dos
@@ -178,7 +168,7 @@
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea D · Farola automática</p>
-  <p>Programa una <strong>farola crepuscular</strong> con el shield: cuando haya poca luz sobre la LDR
+  <p>Programa una <strong>farola que se encienda sola cuando oscurece</strong>: cuando haya poca luz sobre la LDR
   (A1), se enciende el LED azul; con luz suficiente, se apaga. Pasos:</p>
   <ul>
     <li>Usa el monitor serie («el espía») para ver qué valores da A1 con luz normal y tapándola con la
@@ -186,6 +176,21 @@
     <li>Con un bloque <strong>si… hacer… sino</strong>, compara la lectura de A1 con tu umbral y actúa sobre el LED.</li>
   </ul>
   <p>Hazlo en un proyecto llamado <strong>D farola</strong>. Añade a la tarea <strong>«Tareas de Arduino (S2–S7)»</strong> la captura de bloques como <strong>d_bloques.png</strong> y el vídeo donde se vea la farola encenderse al tapar la LDR (papelito con iniciales y curso) como <strong>d_farola.mp4</strong>. Y como esta es la última de la serie, <strong>ahora sí: pulsa «Entregar»</strong> con todos los archivos de S2–S7 dentro.</p>
+</div>
+
+<div class="bloque bloque-teoria">
+  <p class="bloque-titulo">Los sensores en el mundo IoT</p>
+  <p>En el <strong>Internet de las Cosas</strong>, miles de sensores como los de tu shield recogen datos del
+  entorno y los envían por la red para tomar decisiones. Algunos ejemplos reales:</p>
+  <table class="tabla-datos">
+    <tr><th>Sensor</th><th>Aplicación IoT real</th></tr>
+    <tr><td>Temperatura y humedad</td><td>Invernaderos y neveras inteligentes que avisan al móvil.</td></tr>
+    <tr><td>Movimiento</td><td>Alarmas y luces que se encienden al detectar presencia.</td></tr>
+    <tr><td>Calidad del aire</td><td>Estaciones que miden la contaminación de una ciudad.</td></tr>
+    <tr><td>Humedad del suelo</td><td>Riego automático que solo riega cuando hace falta.</td></tr>
+    <tr><td>Nivel / distancia</td><td>Contenedores de basura que avisan cuando están llenos.</td></tr>
+  </table>
+  <p>Para la farola no te hace falta, pero <strong>entra en el cuestionario de la S12</strong>.</p>
 </div>
 
 <div class="bloque bloque-dua">

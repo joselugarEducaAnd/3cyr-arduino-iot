@@ -72,7 +72,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--chrome-osc);out
     s+='<text x="'+X(300-desv)+'" y="30" text-anchor="middle" font-family="Verdana,DejaVu Sans,Arial,sans-serif" font-size="12" fill="#555">'+C.bajo+'</text>';
     s+='<line x1="'+X(u)+'" y1="38" x2="'+X(u)+'" y2="108" stroke="#a24a2f" stroke-width="3" stroke-dasharray="6 3"/><text x="'+X(u)+'" y="16" text-anchor="middle" font-family="Verdana,DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="bold" fill="#a24a2f">umbral</text>';
     $('eje').innerHTML=s; $('ok').textContent=ok+' de 20'; $('ko').textContent=ko;
-    $('bl').innerHTML='si Leer analógica Pin A1 &lt; <b>'+u+'</b> → '+C.sibajo+'<br>si no → '+C.sino;
+    $('bl').innerHTML=modo==='farola'?'Umbral elegido: <b>'+u+'</b><br>Estas lecturas son de otro sensor. En el tuyo, al tapar la LDR el número puede subir en vez de bajar: compruébalo en el monitor serie.':'si Leer analógica Pin A1 &lt; <b>'+u+'</b> → '+C.sibajo+'<br>si no → '+C.sino;
     var t,mal=ko>0;
     if(ko===0) t='Todas bien clasificadas. Fíjate en que cualquier umbral en el hueco entre los dos grupos funciona, pero el <b>punto medio</b> es el que más margen deja si la luz cambia un poco.';
     else if(u>=(652-desv)&&u<=(744-desv)) t='El umbral está metido dentro de las lecturas de «'+C.alto+'»: algunas quedan por debajo y '+C.obj+' se equivoca con ellas.';

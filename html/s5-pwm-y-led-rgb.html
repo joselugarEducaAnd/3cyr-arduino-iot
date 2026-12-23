@@ -111,7 +111,7 @@
   </ol>
   <p>Sube el programa: el RGB del shield rota rojo → verde → azul.</p>
   <p><strong>Parte 2 — Brillo gradual (fade).</strong> Deja solo el canal rojo y hazlo subir de 0 a 255
-  poco a poco con un bucle. Primero mira la idea hecha por escalones (en el shield, usa el pin 9):</p>
+  poco a poco con un bucle. Primero mira la idea hecha por escalones:</p>
   <figure><img src="../content/resources/abp1.1.png" alt="Bloques que suben el valor PWM por escalones de 0 a 255 con esperas"><figcaption>Así sería por escalones: de 51 en 51, con una espera entre uno y otro.</figcaption></figure>
   <p>Para que suba suave harían falta 256 escalones. En lugar de encajar 256 bloques, usa el bloque
   <strong>«contar con i desde … hasta … de a …»</strong> (categoría «Control») y ponlo así: desde 0, hasta 255,
@@ -119,7 +119,8 @@
   una vez lo que tiene dentro; suma 1 a <code>i</code> (el «de a 1» es el paso) y vuelve a empezar, hasta que
   <code>i</code> llega a 255. De 0 a 255 de uno en uno salen <strong>256 vueltas</strong>. Dentro pon <em>Escribir
   analógica (PWM)</em> en el pin 9 con la variable <code>i</code> como valor (el bloque de <code>i</code> está en
-  «Variables») y un <em>Esperar</em> pequeño: en cada vuelta, el brillo sube un poco.</p>
+  «Variables») y un <em>Esperar</em> pequeño: en cada vuelta, el brillo sube un poco. Queda así:</p>
+  <figure><img src="../content/resources/s5_contar_con.png" alt="Bloques dentro del Bucle: contar con i desde 0 hasta 255 de a 1; dentro, Escribir analógica (PWM) Pin 9 Valor i y Esperar 10 milisegundos" style="max-width:460px;width:100%;height:auto;"></figure>
   <p>¿Cuánto tarda en subir? Es el número de vueltas por la espera de cada una. Con 10&nbsp;ms, por ejemplo,
   256 × 10 = 2560&nbsp;ms: unos 2,5 segundos.</p>
   <p><strong>Resultado esperado:</strong> el rojo se enciende gradualmente, como un amanecer.</p>
@@ -136,14 +137,22 @@
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea B1 · Respiración de color</p>
-  <p>Programa el color que quieras del RGB para que suba de apagado a máximo y vuelva a apagarse, en
-  bucle (efecto «respiración»), y que <strong>cada subida dure unos 4 segundos</strong>. Tú decides cuántos
-  bucles usas y <strong>calculas la espera de cada paso</strong> para que salgan esos 4 segundos: escribe la
-  cuenta en un comentario de bloque (clic derecho sobre el bloque → <em>Añadir comentario</em>), que se vea en la captura.
-  Para bajar con <em>contar con</em>, cuenta de 255 a 0 con paso 1: el bloque ya sabe bajar (con paso −1 el
-  código no compila). Hazlo en un proyecto llamado <strong>B1 respiración</strong> y añade a la tarea
-  <strong>«Tareas de Arduino (S2–S7)»</strong> la captura de bloques como <strong>b1_bloques.png</strong> y
-  el vídeo (con el papelito) como <strong>b1_respiracion.mp4</strong>.</p>
+  <p><strong>Qué hace:</strong> el color que quieras del RGB sube de apagado a máximo y vuelve a apagarse, sin parar
+  (efecto «respiración»). <strong>Condición:</strong> cada subida dura <strong>unos 4 segundos</strong>.</p>
+  <ol>
+    <li>Crea un proyecto llamado <strong>B1 respiración</strong>. Tú decides cuántos bucles usas.</li>
+    <li><strong>Calcula la espera de cada paso</strong> para que salgan esos 4 segundos.</li>
+    <li>Escribe esa cuenta en un comentario: clic derecho sobre el bloque → <em>Añadir comentario</em>.</li>
+    <li>Si bajas con <em>contar con</em>, cuenta de 255 a 0 y deja el paso en 1: el bloque ya sabe bajar. Si pones −1,
+    Arduino IDE da error y no sube el programa.</li>
+    <li>Súbelo y cronometra una subida. Si no dura unos 4 segundos, revisa la cuenta.</li>
+  </ol>
+  <p><strong>La captura de esta tarea se hace de otra forma:</strong> el icono de la cámara no saca los comentarios. Pulsa el
+  <strong>?</strong> azul del bloque para abrir el tuyo y pulsa la tecla <strong>Impr Pant</strong>:
+  la imagen se guarda en el <strong>Escritorio</strong>.</p>
+  <figure><img src="../content/resources/sb_comentario.png" alt="Comentario abierto encima de un bloque de STEAMakersBlocks, junto al icono azul con una interrogación" style="max-width:360px;width:100%;height:auto;"></figure>
+  <p>Añade a la tarea <strong>«Tareas de Arduino (S2–S7)»</strong> la captura, con la cuenta a la vista, como
+  <strong>b1_bloques.png</strong> y el vídeo (con el papelito) como <strong>b1_respiracion.mp4</strong>. Sin «Entregar» aún.</p>
 </div>
 
 <div class="bloque bloque-actividad">

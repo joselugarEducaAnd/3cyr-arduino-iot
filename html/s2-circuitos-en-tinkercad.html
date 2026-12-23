@@ -111,7 +111,7 @@ la de abajo. Todo lo que pinches en una misma tira queda unido, como si lo hubie
 <h3>Cables puente (jumpers)</h3>
 <p>Cuando dos orificios que necesitas unir quedan lejos, usamos <strong>cables puente</strong> (o
 «jumpers»). En TinkerCAD basta con hacer <strong>clic en un orificio y en otro</strong> para tender un
-cable entre ellos. En los montajes reales, tu kit ya trae cables de colores listos para pinchar (los
+cable entre ellos. En los montajes reales se usan cables de colores listos para pinchar (los
 llamados cables DuPont).</p>
 <figure><img src="../content/resources/cables_dupont.png" alt="Cables puente o jumpers DuPont"></figure>
 
@@ -130,16 +130,20 @@ corriente), que limita la corriente para que el LED no se queme.</p>
 <p>Este es el circuito que vamos a montar: una fuente que alimenta un LED con su resistencia en serie.
 Con símbolos se dibuja así:</p>
 <figure><img src="../content/resources/circuito_LED.svg" alt="Esquema de una pila con un LED y una resistencia de 220 Ω en serie"></figure>
+<p>Aquí la resistencia está después del LED y en tu montaje irá antes. Funciona igual, porque van en serie.</p>
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · Monta UN LED en la protoboard, paso a paso</p>
   <ol>
-    <li>Crea un circuito nuevo en TinkerCAD, llámalo exactamente <strong>S2 práctica</strong> y arrastra una <strong>protoboard</strong> mediana.</li>
+    <li>Crea un circuito nuevo en TinkerCAD. Haz clic en el nombre que le ha puesto (arriba a la izquierda) y cámbialo por <strong>S2 práctica</strong>, exactamente así.</li>
+    <li>Las piezas están en la columna de la derecha, que tiene un buscador. Busca la <strong>placa de pruebas pequeña</strong> y arrástrala al centro.</li>
     <li>Coloca el <strong>LED</strong> con cada patilla en una <strong>columna distinta</strong>, de modo
     que las dos patillas <strong>no se conecten entre sí</strong>. Identifica cuál es el
     <strong>ánodo</strong> (patilla larga).</li>
     <li>Coloca la <strong>resistencia de 220&nbsp;Ω</strong> <strong>en horizontal</strong>: una patilla
-    en la misma columna que el <strong>ánodo</strong> del LED y la otra unas columnas a la derecha.</li>
+    en la misma columna que el <strong>ánodo</strong> del LED y la otra unas columnas a la derecha. Si te sale en
+    vertical, gírala con la tecla <strong>R</strong>. Con la resistencia seleccionada se abre un recuadro con su valor: escribe
+    <strong>220</strong> y elige <strong>Ω</strong> (viene en kΩ, que es mil veces más).</li>
     <li>Con un <strong>cable puente</strong>, une ese otro extremo de la resistencia con el
     <strong>raíl +</strong> (el rojo).</li>
     <li>Con otro <strong>cable puente</strong>, une la columna del <strong>cátodo</strong> con el
@@ -158,8 +162,9 @@ Con símbolos se dibuja así:</p>
   <p>Ahora repítelo tú con <strong>dos LEDs de colores distintos</strong>, cada uno con su resistencia,
   encendidos a la vez sobre la misma protoboard. Comparte los dos raíles (+ y −) para alimentar los dos
   LEDs, y recuerda: las dos patillas de cada LED en <strong>tiras distintas</strong>.
-  <strong>Nombra el proyecto</strong> exactamente así: <strong>S2 dos LEDs</strong>. No hace falta
-  que entregues archivo: veo tus proyectos de TinkerCAD por el nombre.</p>
+  <strong>Nombra el proyecto</strong> exactamente así: <strong>S2 dos LEDs</strong>.</p>
+  <p>Estos dos circuitos no llevan nota: los miro en TinkerCAD, por su nombre, para ver si ya sabes montar un LED. Lo
+  necesitarás en tu sistema propio (S10).</p>
 </div>
 
 <div class="bloque bloque-nota">
